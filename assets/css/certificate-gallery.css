@@ -1,0 +1,569 @@
+
+/* ==========================================================
+   REXTECH - CERTIFICATE GALLERY
+   Premium certificate cards and document preview
+   ========================================================== */
+
+.certification-grid.certificate-gallery-ready {
+    align-items: stretch;
+}
+
+.certificate-gallery-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* DOCUMENT PREVIEW */
+
+.certificate-preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 210px;
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(82, 123, 255, 0.18),
+            transparent 65%
+        ),
+        #101b30;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.certificate-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 260px;
+
+    object-fit: contain;
+    padding: 12px;
+
+    transition: transform 0.4s ease;
+}
+
+.certificate-gallery-card:hover .certificate-preview img {
+    transform: scale(1.035);
+}
+
+.certificate-preview-label {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+
+    background: rgba(8, 13, 25, 0.85);
+    color: var(--color-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* PDF PREVIEW */
+
+.certificate-pdf-preview {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.certificate-pdf-icon {
+    display: grid;
+    place-items: center;
+
+    width: 76px;
+    height: 92px;
+
+    border: 1px solid rgba(53, 214, 208, 0.35);
+    border-radius: 12px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(82, 123, 255, 0.2),
+        rgba(53, 214, 208, 0.08)
+    );
+
+    color: var(--color-cyan);
+
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 700;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* CARD CONTENT */
+
+.certificate-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 24px;
+}
+
+.certificate-card-content .certification-number {
+    margin-bottom: 10px;
+}
+
+.certificate-card-content .certification-type {
+    display: inline-block;
+    margin-bottom: 14px;
+}
+
+.certificate-card-content h3 {
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.certificate-organization {
+    margin-bottom: 7px;
+
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.certificate-date {
+    margin-bottom: 12px;
+
+    color: var(--color-cyan);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.certificate-description {
+    margin-bottom: 22px;
+
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CARD FOOTER */
+
+.certificate-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: auto;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.certificate-status {
+    color: var(--color-muted);
+    font-size: 11px;
+}
+
+.certificate-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 10px 14px;
+
+    border: 1px solid rgba(53, 214, 208, 0.3);
+    border-radius: 8px;
+
+    background: rgba(53, 214, 208, 0.07);
+    color: var(--color-cyan);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.certificate-view-button:hover {
+    background: rgba(53, 214, 208, 0.15);
+    border-color: var(--color-cyan);
+    transform: translateY(-2px);
+}
+
+.certificate-view-button span {
+    font-size: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .certificate-preview {
+        min-height: 180px;
+    }
+
+    .certificate-card-content {
+        padding: 19px;
+    }
+
+    .certificate-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .certificate-view-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .certificate-preview {
+        min-height: 160px;
+    }
+
+    .certificate-card-content {
+        padding: 16px;
+    }
+}
+
+/* ==========================================================
+   PDF FIRST PAGE PREVIEW
+   ========================================================== */
+
+.certificate-pdf-preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px;
+    overflow: hidden;
+}
+
+.certificate-pdf-canvas {
+    display: none;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    background: white;
+
+    border-radius: 3px;
+
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+
+.certificate-pdf-canvas.loaded {
+    display: block;
+}
+
+.certificate-pdf-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: var(--color-muted);
+    font-size: 11px;
+}
+
+.certificate-pdf-loading .certificate-pdf-icon {
+    width: 64px;
+    height: 76px;
+    font-size: 20px;
+}
+
+.certificate-pdf-error {
+    padding: 12px;
+
+    border: 1px solid rgba(255, 100, 100, 0.3);
+    border-radius: 8px;
+
+    color: #ff9999;
+    background: rgba(255, 80, 80, 0.07);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ==========================================================
+   REXTECH - CERTIFICATE GALLERY REFINEMENT
+   Uniform Cards and Document Preview
+   ========================================================== */
+
+/* GRID LAYOUT */
+
+.certification-grid.certificate-gallery-ready {
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+}
+
+/* CARD CONSISTENCY */
+
+.certificate-gallery-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* UNIFORM PREVIEW AREA */
+
+.certificate-gallery-card .certificate-preview {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 245px;
+    min-height: 245px;
+    max-height: 245px;
+
+    padding: 16px;
+    overflow: hidden;
+}
+
+/* IMAGE CERTIFICATE */
+
+.certificate-gallery-card .certificate-preview img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    padding: 0;
+}
+
+/* PDF CANVAS */
+
+.certificate-gallery-card .certificate-pdf-preview {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(82, 123, 255, 0.13),
+            transparent 70%
+        ),
+        #101b30;
+}
+
+.certificate-gallery-card .certificate-pdf-canvas.loaded {
+    display: block;
+
+    width: auto !important;
+    height: auto !important;
+
+    max-width: 100%;
+    max-height: 210px;
+
+    object-fit: contain;
+}
+
+/* PREVIEW LABEL */
+
+.certificate-gallery-card .certificate-preview-label {
+    z-index: 2;
+    left: 12px;
+    bottom: 12px;
+}
+
+/* CARD CONTENT */
+
+.certificate-gallery-card .certificate-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    padding: 24px;
+}
+
+/* CATEGORY LABEL */
+
+.certificate-gallery-card .certification-type {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* TITLE CONSISTENCY */
+
+.certificate-gallery-card h3 {
+    min-height: 58px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+
+    display: flex;
+    align-items: flex-start;
+
+    line-height: 1.4;
+}
+
+/* ORGANIZATION */
+
+.certificate-gallery-card .certificate-organization {
+    min-height: 42px;
+    margin-bottom: 10px;
+
+    line-height: 1.6;
+}
+
+/* DATE */
+
+.certificate-gallery-card .certificate-date {
+    min-height: 38px;
+    margin-bottom: 14px;
+}
+
+/* DESCRIPTION */
+
+.certificate-gallery-card .certificate-description {
+    flex: 1;
+    margin-bottom: 22px;
+
+    line-height: 1.8;
+}
+
+/* CARD FOOTER */
+
+.certificate-gallery-card .certificate-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+/* BUTTON */
+
+.certificate-gallery-card .certificate-view-button {
+    min-height: 40px;
+    white-space: nowrap;
+}
+
+/* HOVER */
+
+.certificate-gallery-card {
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.certificate-gallery-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(53, 214, 208, 0.45);
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.2),
+        0 0 25px rgba(53, 214, 208, 0.05);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .certificate-gallery-card .certificate-preview {
+        height: 220px;
+        min-height: 220px;
+        max-height: 220px;
+    }
+
+    .certificate-gallery-card .certificate-card-content {
+        padding: 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .certification-grid.certificate-gallery-ready {
+        grid-auto-rows: auto;
+    }
+
+    .certificate-gallery-card .certificate-preview {
+        height: 220px;
+        min-height: 220px;
+        max-height: 220px;
+    }
+
+    .certificate-gallery-card h3 {
+        min-height: 0;
+    }
+
+    .certificate-gallery-card .certificate-organization,
+    .certificate-gallery-card .certificate-date {
+        min-height: 0;
+    }
+
+    .certificate-gallery-card .certificate-description {
+        flex: initial;
+    }
+
+    .certificate-gallery-card .certificate-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .certificate-gallery-card .certificate-view-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+    .certificate-gallery-card .certificate-preview {
+        height: 190px;
+        min-height: 190px;
+        max-height: 190px;
+    }
+
+    .certificate-gallery-card .certificate-card-content {
+        padding: 18px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .certificate-gallery-card {
+        transition: none;
+    }
+
+    .certificate-gallery-card:hover {
+        transform: none;
+    }
+}
